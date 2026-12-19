@@ -10,6 +10,8 @@
  *
  *  Changelog:
  *    1.0.0 (2026-12-18) - Initial release: battery fix (0-100 scale), travel direction, setLevel.
+ *    1.1.0 (2026-12-18) - Report a "switch" on/off state (on = open at all) and add on/off commands,
+ *                         without the Switch capability, so Dimmer tiles show an icon.
  *
  *  Custom driver for Smartwings Zigbee shade motors (e.g. WM25/L-Z) that combines:
  *    - Travel direction (Normal / Reversed), like Hubitat's Generic Zigbee Shade
@@ -41,6 +43,12 @@ metadata {
         capability "Battery"
         capability "Refresh"
         capability "Configuration"
+
+        // On/off state without the Switch capability, so dashboard Dimmer tiles show an icon and
+        // tapping them opens/closes the shade, while voice assistants still see a shade, not a light.
+        attribute "switch", "enum", ["on", "off"]
+        command "on"
+        command "off"
 
         fingerprint profileId: "0104", inClusters: "0000,0001,0003,0004,0005,0102", outClusters: "0019",
                 manufacturer: "Smartwings", model: "WM25/L-Z", deviceJoinName: "Smartwings Shade"
@@ -99,6 +107,15 @@ List<String> open() {
 
 List<String> close() {
     return setPosition(0)
+}
+
+// on = open, off = close (plain commands; see the "switch" attribute note in metadata)
+List<String> on() {
+    return open()
+}
+
+List<String> off() {
+    return close()
 }
 
 List<String> setPosition(value) {
@@ -166,6 +183,7 @@ private void handleAttribute(Integer cluster, Integer attr, String hexValue) {
         sendEvent(name: "position", value: pos, unit: "%", descriptionText: "${device.displayName} position is ${pos}%")
         sendEvent(name: "level", value: pos, unit: "%", descriptionText: "${device.displayName} level is ${pos}%")
         sendEvent(name: "windowShade", value: shade, descriptionText: "${device.displayName} is ${shade}")
+        sendEvent(name: "switch", value: pos > 0 ? "on" : "off")
     } else if (cluster == CLUSTER_POWER && attr == ATTR_BATTERY_PCT) {
         Integer raw = Integer.parseInt(hexValue, 16)
         if (raw == 0xFF) {

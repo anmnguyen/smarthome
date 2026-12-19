@@ -17,7 +17,10 @@ A driver for Smartwings Zigbee roller shade motors (tested on the WM25/L-Z). It 
 - **Battery reads correctly.** Smartwings motors report battery as 0-100, but Hubitat's Generic Zigbee Shade driver assumes the Zigbee-standard 0-200 scale and halves it, so full batteries show about 50%.
 - **Travel direction.** The built-in Smartwings Zigbee Shade driver has no direction setting. This driver has one, plus correct battery.
 
-It also adds **Set Level**, so shades work as dimmers in Groups and Scenes, Rule Machine and voice assistants. Level is the same as position: 100 = open, 0 = closed.
+It also adds:
+
+- **Set Level.** Shades work as dimmers in Groups and Scenes, Rule Machine and voice assistants. Level is the same as position: 100 = open, 0 = closed.
+- **On/off state.** The driver reports on (open at all) or off (fully closed), and its On and Off commands open and close the shade. Classic dashboard Dimmer tiles show an icon and can be tapped to open or close. The driver doesn't declare the Switch capability, so voice assistants still treat it as a shade, not a light.
 
 ### Install
 
