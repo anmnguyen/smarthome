@@ -3,6 +3,14 @@
 *
 *  Author: An Nguyen
 *
+*  Copyright (c) 2016 An Nguyen
+*  SPDX-License-Identifier: GPL-3.0-or-later
+*  Based on the original SmartThings "Virtual Thermostat" and "Green Thermostat" SmartApps;
+*  their copyright notices and licenses apply to the parts derived from them.
+*
+*  LEGACY: SmartThings retired Groovy SmartApps in 2022-23, so this no longer runs on SmartThings.
+*  Kept for reference.
+*
 */
 definition(
     name: "Virtual Thermostat - Nest without a Nest",
