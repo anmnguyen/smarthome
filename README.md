@@ -15,7 +15,7 @@ My smart home code: Hubitat drivers, plus my old SmartThings apps kept for refer
 A driver for Smartwings Zigbee roller shade motors (tested on the WM25/L-Z). It fixes two gaps in Hubitat's built-in drivers:
 
 - **Battery reads correctly.** Smartwings motors report battery as 0-100, but Hubitat's Generic Zigbee Shade driver assumes the Zigbee-standard 0-200 scale and halves it, so full batteries show about 50%.
-- **Travel direction.** The built-in Smartwings Zigbee Shade driver has no direction setting. This driver has one, plus correct battery.
+- **Travel direction.** The built-in Smartwings Zigbee Shade driver has no direction setting. This driver adds it.
 
 It also adds:
 
